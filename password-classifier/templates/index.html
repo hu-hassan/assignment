@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Password Strength Classifier</h1>
+        <p class="subtitle">Enter a password below to evaluate its strength using Machine Learning.</p>
+
+        <form method="POST" action="/">
+            <input type="text" name="password" placeholder="Enter your password..." value="{{ password }}" required>
+            <button type="submit">Check Strength</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box {{ prediction.lower() }}">
+            <h2>Strength: <span>{{ prediction }}</span></h2>
+            <div class="stats">
+                <p><strong>Length:</strong> {{ features.length }}</p>
+                <p><strong>Uppercase:</strong> {{ features.uppercase }}</p>
+                <p><strong>Lowercase:</strong> {{ features.lowercase }}</p>
+                <p><strong>Digits:</strong> {{ features.digits }}</p>
+                <p><strong>Special Chars:</strong> {{ features.special }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
